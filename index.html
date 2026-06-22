@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sine Wave Generator</title>
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+
+<body style="font-family: Arial; padding:20px;">
+
+<h2>Sine Wave Generator</h2>
+
+<p>
+Frequency:
+<input type="range" id="freq" min="0.5" max="10" step="0.1" value="1">
+<span id="freqValue">1 Hz</span>
+</p>
+
+<div id="graph" style="width:100%;height:500px;"></div>
+
+<script>
+
+function drawWave() {
+
+    let f = parseFloat(document.getElementById("freq").value);
+
+    document.getElementById("freqValue").innerHTML = f + " Hz";
+
+    let x = [];
+    let y = [];
+
+    for(let t=0; t<=2; t+=0.01){
+        x.push(t);
+        y.push(Math.sin(2*Math.PI*f*t));
+    }
+
+    Plotly.newPlot(
+        'graph',
+        [{
+            x:x,
+            y:y,
+            mode:'lines',
+            name:'Sine Wave'
+        }],
+        {
+            title:'Interactive Sine Wave',
+            xaxis:{title:'Time (s)'},
+            yaxis:{title:'Amplitude'}
+        }
+    );
+}
+
+document.getElementById("freq")
+.addEventListener("input", drawWave);
+
+drawWave();
+
+</script>
+
+</body>
+</html>
